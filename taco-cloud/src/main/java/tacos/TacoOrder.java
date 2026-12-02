@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -31,6 +31,9 @@ public class TacoOrder implements Serializable {
   private Long id;
 
   private Date placedAt = new Date();
+
+  @ManyToOne
+  private User user;
 
   @NotBlank(message="Delivery name is required")
   private String deliveryName;
